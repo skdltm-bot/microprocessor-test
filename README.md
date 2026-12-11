@@ -1,5 +1,7 @@
 # 몬스터 탐험 — v12 보드 구조 미션 개선판
 
+**모터·Text LCD가 동작하지 않을 때:** [진단 ZIP 다운로드](SM9_ReadOnly_Diagnostics.zip) → 압축 풀기 → 보드가 연결된 컴퓨터에서 `START-DIAGNOSTICS.cmd` 더블클릭 → 생성된 TXT를 채팅에 전달. [자세한 사용법](tools/board-diagnostics/README.md)
+
 **v12 코드는 [versions/v12_BoardRescue](versions/v12_BoardRescue)에 있습니다.** 저장소 최상위의 기존 소스와 v11 ZIP은 비교·공동 작업을 위해 그대로 보존했습니다.
 
 ## Android Studio에서 열기
