@@ -2,6 +2,13 @@
 
 HBE-SM9-Smart 보드용 Android 게임 프로젝트입니다. AR 포획·도감과 불/물/숲 지역의 구조 미션 9종이 포함되어 있습니다.
 
+## v13 현장 탐사 UI
+
+- [Android Studio 프로젝트 ZIP](Monster_GameShell_v13_Field_UI.zip)을 풀고 내부의 `Monster_GameShell_UI` 폴더를 엽니다.
+- [개발용 설치 APK](Monster_GameShell_v13_Field_UI.apk)는 새 설치에 사용할 수 있습니다. 보드의 기존 앱을 업데이트할 때는 팀 공용 서명 키가 필요합니다.
+- 팀 v12 BoardRescue의 실물 I/O 및 구조 미션과 HYEON의 스와이프 포획을 합쳤습니다. 포획과 구조 UI를 개편했으며, 가로 화면에서는 구조 장면과 상태를 나란히 표시합니다.
+- Android 빌드와 단위 테스트 16개를 확인했습니다. 실물 보드 출력은 연결 후 확인이 필요합니다.
+
 ## v12 포획 및 보드 출력
 
 - [v12 프로젝트 ZIP](Monster_GameShell_v12_TeamReady.zip)을 풀고, `Monster_GameShell_v12` 폴더를 Android Studio에서 엽니다.
