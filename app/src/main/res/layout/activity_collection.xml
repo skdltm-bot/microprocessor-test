@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#FAF5E9">
+    <include layout="@layout/shell_header"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+            <TextView android:id="@+id/collection_summary" style="@style/ShellTitle"
+                android:text="발견 0 / 3종 · 총 0마리" android:textSize="20sp"
+                android:layout_marginBottom="16dp"/>
+            <TextView android:id="@+id/collection_empty" style="@style/ShellBody"
+                android:layout_marginBottom="16dp"
+                android:text="아직 만난 몬스터가 없어요. 탐험에서 첫 친구를 찾아보세요."/>
+            <LinearLayout style="@style/ShellCollectionCard" android:background="@drawable/shell_card_water">
+                <TextView style="@style/ShellSpeciesTitle" android:text="#001  수뎅이"/>
+                <TextView style="@style/ShellBody" android:text="물속성 · 화재 진압"/>
+                <TextView android:id="@+id/count_water" style="@style/ShellBody" android:text="미발견 · 보유 0마리"/>
+            </LinearLayout>
+            <LinearLayout style="@style/ShellCollectionCard" android:background="@drawable/shell_card_fire">
+                <TextView style="@style/ShellSpeciesTitle" android:text="#002  파이리"/>
+                <TextView style="@style/ShellBody" android:text="불속성 · 화산 암석 제거"/>
+                <TextView android:id="@+id/count_fire" style="@style/ShellBody" android:text="미발견 · 보유 0마리"/>
+            </LinearLayout>
+            <LinearLayout style="@style/ShellCollectionCard" android:background="@drawable/shell_card_forest">
+                <TextView style="@style/ShellSpeciesTitle" android:text="#003  이상해씨"/>
+                <TextView style="@style/ShellBody" android:text="풀속성 · 덩굴 대피로 연결"/>
+                <TextView android:id="@+id/count_forest" style="@style/ShellBody" android:text="미발견 · 보유 0마리"/>
+            </LinearLayout>
+            <Button android:id="@+id/collection_capture" style="@style/ShellMenuButton"
+                android:text="몬스터 포획하러 가기" android:background="@drawable/shell_card_water"/>
+        </LinearLayout>
+    </ScrollView>
+    <include layout="@layout/navigation_modes"/>
+</LinearLayout>
+

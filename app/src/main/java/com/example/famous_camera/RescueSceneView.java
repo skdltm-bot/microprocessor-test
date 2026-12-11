@@ -1,0 +1,75 @@
+package com.example.famous_camera;
+
+import android.content.Context;
+import android.graphics.*;
+import android.view.View;
+
+/** Nine compact instrument panels/scenes, drawn in a fixed logical coordinate system.
+ * The only gameplay inputs are physical board events, not this View. */
+public final class RescueSceneView extends View {
+    private final RescueEngine g;
+    private final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
+    private final RectF rect=new RectF();
+    private final Path path=new Path();
+    private final Typeface bold=Typeface.create(Typeface.DEFAULT,Typeface.BOLD);
+    private final Bitmap monster;
+    private static final float W=480,H=400;
+    private static final int INK=0xFF213D40, WHITE=0xFFFFFAEB, GREEN=0xFF3E9B72, GOLD=0xFFF4C75D, RED=0xFFE65B42, BLUE=0xFF409ED0, DARK=0xFF163B4B;
+    public RescueSceneView(Context ctx,RescueEngine game){super(ctx);g=game;
+        int res=MonsterCatalog.WATER.equals(g.definition().speciesId)?R.drawable.oshawott_v2:MonsterCatalog.FIRE.equals(g.definition().speciesId)?R.drawable.charmander_v2:R.drawable.bulbasaur_v2;
+        monster=BitmapFactory.decodeResource(getResources(),res);setContentDescription(g.definition().title+" 게임 화면. 보드 버튼으로 조작하세요.");}
+    private void col(int c){p.setColor(c);p.setStyle(Paint.Style.FILL);p.setShader(null);}
+    private void box(Canvas c,float x,float y,float w,float h,int color){col(color);c.drawRect(x,y,x+w,y+h,p);}
+    private void round(Canvas c,float x,float y,float w,float h,float r,int color){col(color);rect.set(x,y,x+w,y+h);c.drawRoundRect(rect,r,r,p);}
+    private void circ(Canvas c,float x,float y,float r,int color){col(color);c.drawCircle(x,y,r,p);}
+    private void line(Canvas c,float x,float y,float xx,float yy,float width,int color){col(color);p.setStrokeWidth(width);p.setStrokeCap(Paint.Cap.ROUND);c.drawLine(x,y,xx,yy,p);p.setStrokeCap(Paint.Cap.BUTT);}
+    private void text(Canvas c,String s,float x,float y,float size,int color){col(color);p.setTextAlign(Paint.Align.CENTER);p.setTextSize(size);p.setTypeface(bold);c.drawText(s,x,y,p);}
+    private void ring(Canvas c,float x,float y,float r,int color){col(color);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(3);c.drawCircle(x,y,r,p);p.setStyle(Paint.Style.FILL);}
+    private void bar(Canvas c,float x,float y,float w,float h,double frac,int fill){round(c,x,y,w,h,5,0xFF273E46);float f=(float)RescueEngine.clamp(frac,0,1);if(f>0)round(c,x,y,w*f,h,5,fill);}
+    private void sprite(Canvas c,float x,float y,float size){if(monster==null)return;col(WHITE);rect.set(x-size/2,y-size,x+size/2,y);c.drawBitmap(monster,null,rect,p);}
+    private void triangle(Canvas c,float x,float y,float xx,float yy,float xxx,float yyy,int color){col(color);path.reset();path.moveTo(x,y);path.lineTo(xx,yy);path.lineTo(xxx,yyy);path.close();c.drawPath(path,p);}
+    @Override protected void onDraw(Canvas c){super.onDraw(c);
+        float scale=Math.min(getWidth()/W,getHeight()/H);if(scale<=0)return;c.save();c.translate((getWidth()-W*scale)/2,(getHeight()-H*scale)/2);c.scale(scale,scale);c.clipRect(0,0,W,H);
+        switch(g.kind){case FIRE_FIGHT:fire(c);break;case ROCK_TIMING:timing(c);break;case BRIDGE:bridge(c);break;case WATER_LEVEL:water(c);break;case ICE_MAZE:grid(c,false);break;case RIVER_RESCUE:river(c);break;case WILDFIRE:grid(c,true);break;case HEAT_CONTROL:heat(c);break;case FOREST_SEARCH:grid(c,false);break;}
+        if(g.phase==RescueEngine.Phase.WON||g.phase==RescueEngine.Phase.LOST){round(c,92,160,296,77,14,g.phase==RescueEngine.Phase.WON?0xFF215F4A:0xFF913C37);text(c,g.phase==RescueEngine.Phase.WON?"MISSION COMPLETE":"MISSION FAILED",240,191,20,WHITE);text(c,g.phase==RescueEngine.Phase.WON?"구조 성공!":"다시 도전해 보세요",240,217,16,WHITE);}
+        c.restore();}
+    private void header(Canvas c,String title,String sub,int bg){box(c,0,0,W,H,bg);round(c,12,12,456,52,9,DARK);text(c,title,240,34,18,WHITE);text(c,sub,240,52,12,0xFFBBD8D6);}
+    private void flame(Canvas c,float x,float y,float r){triangle(c,x-r,y+r,x,y-r*1.5f,x+r,y+r,RED);triangle(c,x-r*.48f,y+r,x+r*.14f,y-r*.35f,x+r*.55f,y+r,GOLD);}
+    private void fire(Canvas c){header(c,"FIRE RESPONSE","불 3곳 진압 · 수압과 조준",0xFFF0C3A2);
+        triangle(c,0,220,118,78,265,220,0xFFB36D56);triangle(c,200,220,356,78,480,220,0xFF936050);box(c,0,240,W,160,0xFF68463C);
+        for(int i=0;i<3;i++){float x=90+150*i,y=186;round(c,x-48,y-24,96,83,8,0xFFD59B75);triangle(c,x-56,y-24,x,y-71,x+56,y-24,0xFF814C3C);
+            box(c,x-10,y+18,20,41,0xFF61413B);if(g.work[i]>0){float r=12+(float)g.work[i]*.23f;flame(c,x,y-20,r);}else text(c,"완료",x,y-12,17,GREEN);
+            bar(c,x-43,y+65,86,8,g.work[i]/100,RED);text(c,(i+1)+" · "+g.strengths[i]+"%",x,y+90,13,WHITE);if(i==g.target)ring(c,x,y+6,57,GOLD);}
+        float end=240+g.aim*3.75f;line(c,240,351,end,192,2,g.aimed()?0xFF8BFFC3:GOLD);if(g.firing){line(c,240,340,end,185,5+g.power*.12f,BLUE);line(c,240,340,end,185,2,0xFFD0F9FF);for(int k=0;k<5;k++){float f=(float)((g.elapsed*2+k*.2)%1);circ(c,240+(end-240)*f,340+(185-340)*f,4,0xFFCCF4FF);}}
+        sprite(c,240,388,82);}
+    private void timing(Canvas c){header(c,"ROCK BREAKER","바늘이 초록 구간에 오면 CE!",0xFF5C3B39);
+        for(int i=0;i<3;i++){float x=90+150*i;float r=g.work[i]>0?36:12;round(c,x-53,87,106,116,10,0xFF794C44);triangle(c,x-r,163,x-8,107,x+r,163,g.work[i]>0?0xFFBCA29A:GREEN);line(c,x-14,139,x+12,153,3,GOLD);text(c,g.work[i]<=0?"완료":(int)((100-g.work[i])/50)+"/2",x,188,15,WHITE);if(i==g.target)ring(c,x,145,49,GOLD);if(g.shotUntil>g.elapsed&&g.shotTarget==i){ring(c,x,145,40+(float)(g.shotUntil-g.elapsed)*25,g.shotHit?GOLD:RED);}}
+        round(c,30,225,420,79,12,0xFF362C34);box(c,50,253,380,17,0xFFAA6356);box(c,50+380*.39f,253,380*.22f,17,GREEN);float x=50+380*(float)g.gauge/100;triangle(c,x-9,237,x+9,237,x,252,WHITE);line(c,x,253,x,276,3,WHITE);text(c,"0",50,290,12,WHITE);text(c,"39–61",240,290,12,WHITE);text(c,"100",430,290,12,WHITE);sprite(c,240,391,85);}
+    private static final float[] NX={65,180,180,310,310,420},NY={201,113,292,115,290,201};
+    private void bridge(Canvas c){header(c,"EVACUATION ROUTE","길이 맞추기 · 대피소까지 연결",0xFF69443B);for(int i=0;i<5;i++)line(c,0,93+i*65,480,112+i*65,12,0xFFBE583D);
+        for(int i=0;i<RescueEngine.EDGE_FROM.length;i++){int a=RescueEngine.EDGE_FROM[i],b=RescueEngine.EDGE_TO[i];int color=g.links[i]?0xFF5BC582:g.edge()==i?GOLD:0xFFB68E7E;line(c,NX[a],NY[a],NX[b],NY[b],g.links[i]?12:g.edge()==i?7:3,color);float mx=(NX[a]+NX[b])/2,my=(NY[a]+NY[b])/2;round(c,mx-15,my-12,30,22,4,DARK);text(c,""+RescueEngine.EDGE_LENGTH[i],mx,my+4,12,WHITE);}
+        for(int i=0;i<NX.length;i++){circ(c,NX[i],NY[i],22,i==5?GREEN:0xFFEAC39B);text(c,i==5?"집":""+(i+1),NX[i],NY[i]+5,16,INK);if(i==g.node)ring(c,NX[i],NY[i],27,WHITE);}
+        sprite(c,NX[g.node],NY[g.node]-22,58);text(c,"출발",65,247,14,WHITE);text(c,"대피소",420,247,14,WHITE);bar(c,28,358,424,15,g.resource/100,GREEN);text(c,"남은 덩굴",240,389,13,WHITE);}
+    private void water(Canvas c){header(c,"FLOOD CONTROL","안전 수위 40~60% · 연속 12초",0xFFD7EEF0);round(c,30,93,245,232,12,DARK);box(c,48,111,209,196,0xFF8CA4AE);float by=307-196*(float)g.level/100;box(c,48,by,209,307-by,BLUE);box(c,48,189,209,39,0x3378F0A8);line(c,48,189,257,189,2,GREEN);line(c,48,228,257,228,2,GREEN);text(c,"60",66,183,12,WHITE);text(c,"40",66,244,12,WHITE);text(c,Math.round(g.level)+"%",153,276,29,WHITE);
+        float gateHeight=g.gate?g.power*.9f:0;round(c,310,104,130,210,12,0xFF9BB2B2);box(c,333,136,84,130,DARK);box(c,333,136,84,130-gateHeight,0xFF637879);if(g.gate&&g.power>0)line(c,375,265,375,304,Math.max(2,g.power*.2f),BLUE);text(c,"GATE",375,125,14,INK);text(c,(g.gate?g.power:0)+"%",375,292,21,WHITE);bar(c,35,349,410,19,g.stable/12,GREEN);text(c,String.format(java.util.Locale.US,"안전 유지 %.1f / 12초",g.stable),240,389,16,INK);}
+    private void river(Canvas c){header(c,"RIVER RESCUE","움직이는 대상 · 방향과 덩굴 길이",0xFF8DC0CB);box(c,0,80,W,254,0xFF428DAE);box(c,0,334,W,66,0xFF56875A);
+        for(int row=0;row<5;row++)for(int i=0;i<6;i++){float x=(float)((i*90+g.elapsed*34+row*35)%570)-45;line(c,x,99+row*51,x+35,99+row*51,3,0xFF8FCAD7);}
+        for(int i=0;i<3;i++){float y=290-i*79,x=240+g.riverAngle(i)*3.9f;if(g.work[i]<=0){text(c,"구조 완료",57,y+5,13,WHITE);continue;}circ(c,x,y,23,WHITE);circ(c,x,y,17,0xFFF0BA6A);text(c,""+(i+1),x,y+6,18,INK);text(c,g.riverRange(i)+"%",x,y-32,13,WHITE);if(i==g.target)ring(c,x,y,31,GOLD);}
+        float ey=290-g.target*79,ex=240+g.aim*3.9f;line(c,240,355,ex,ey,3,g.aimed()?0xFF83F6A2:GOLD);if(g.shotUntil>g.elapsed){float fraction=(float)RescueEngine.clamp((.6-(g.shotUntil-g.elapsed))/.18,0,1);float vx=240+g.shotAim*3.9f,vy=290-g.shotTarget*79;line(c,240,355,240+(vx-240)*fraction,355+(vy-355)*fraction,8,g.shotHit?GREEN:0xFFAD8655);circ(c,240+(vx-240)*fraction,355+(vy-355)*fraction,7,GOLD);}sprite(c,240,395,74);}
+    private void grid(Canvas c,boolean wildfire){boolean search=g.kind==MissionDefinition.Kind.FOREST_SEARCH;
+        header(c,wildfire?"WILDFIRE DEFENSE":search?"FOREST SEARCH":"FROZEN MAZE",wildfire?"오른쪽 마을을 보호하세요":search?"LED 힌트 · 안개 속 3마리 구조":"방향 버튼 · CE로 앞 얼음 제거",wildfire?0xFFB9CD93:search?0xFF63856C:0xFFCDE8F0);
+        float cell=48,x0=72,y0=78;
+        for(int j=0;j<RescueEngine.HEIGHT;j++)for(int i=0;i<RescueEngine.WIDTH;i++){int n=j*RescueEngine.WIDTH+i;float x=x0+i*cell,y=y0+j*cell;char t=g.tiles[n];
+            int color=t=='#'?search?0xFF244E42:0xFF557C8F:t=='I'?0xFF86D4F0:t=='F'?0xFFB64534:t=='W'?0xFF478DBB:t=='E'?GREEN:wildfire?0xFF75A764:search?0xFFA2BE83:0xFFF0FAFF;
+            if(wildfire&&i==6&&t!='F')color=0xFFE9CE83;
+            if(search&&!g.seen[n]){round(c,x+1,y+1,cell-2,cell-2,4,0xFF294B42);continue;}
+            round(c,x+1,y+1,cell-2,cell-2,5,color);
+            if(t=='F')flame(c,x+24,y+24,12);else if(t=='I'){line(c,x+9,y+10,x+37,y+36,2,WHITE);line(c,x+31,y+8,x+18,y+25,2,WHITE);}else if(t=='E')text(c,"EXIT",x+24,y+29,12,WHITE);else if(t=='W')text(c,"~",x+24,y+30,25,WHITE);else if(wildfire&&i==6){box(c,x+13,y+22,22,17,0xFFB57B57);triangle(c,x+8,y+23,x+24,y+9,x+40,y+23,0xFF996248);}else if(wildfire){circ(c,x+24,y+19,12,0xFF3E8050);box(c,x+21,y+26,6,11,0xFF866E42);}
+            if(search)for(int k=0;k<3;k++)if(g.hidden[k]==n&&!g.rescued[k]){circ(c,x+24,y+24,12,GOLD);text(c,"!",x+24,y+29,16,INK);}
+        }
+        float cx=x0+g.x*cell+24,cy=y0+g.y*cell+24;ring(c,cx,cy,22,GOLD);sprite(c,cx,cy+19,39);if(!wildfire&&!search)line(c,cx,cy,cx+g.dx*26,cy+g.dy*26,3,RED);
+        text(c,wildfire?"파랑 = 방화선   빨강 = 산불":search?"안개는 이동하면 걷힙니다":"하늘색 = 얼음   초록색 = 출구",240,387,14,wildfire?INK:search?WHITE:INK);}
+    private void heat(Canvas c){header(c,"HEAT CONTROL","온도 55~75 유지 · 과열 주의",0xFFE3D7B6);
+        for(int i=0;i<3;i++){float x=85+i*155;round(c,x-51,88,102,97,9,0xFFB8AE86);if(g.work[i]>0){float w=(float)g.work[i]*.72f;round(c,x-w/2,117,w,32,12,0xFF946543);circ(c,x-w/2+6,133,13,0xFFD7AE75);}else text(c,"완료",x,139,17,GREEN);bar(c,x-38,163,76,7,1-g.work[i]/100,GREEN);if(g.target==i)ring(c,x,134,47,GOLD);}
+        round(c,22,205,436,101,12,DARK);text(c,"TEMPERATURE",122,229,13,WHITE);box(c,42,250,396,18,0xFF8AA6B4);box(c,42+396*.55f,250,396*.20f,18,GREEN);box(c,42+396*.8f,250,396*.2f,18,RED);float xx=42+396*(float)g.heat/100;triangle(c,xx-8,241,xx+8,241,xx,251,WHITE);line(c,xx,250,xx,272,3,WHITE);text(c,"온도 "+(int)g.heat+" / 55–75",240,290,15,WHITE);bar(c,22,330,436,15,g.risk/100,RED);text(c,"산불 위험 "+(int)g.risk+"%",240,365,16,INK);sprite(c,425,395,58);}
+}

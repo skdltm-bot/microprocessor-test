@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mode_navigation"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:padding="8dp" android:background="#FAF5E9">
+    <Button android:id="@+id/nav_capture" style="@style/ShellNavButton" android:text="포획"/>
+    <Button android:id="@+id/nav_mission" style="@style/ShellNavButton" android:text="구조 미션"/>
+    <Button android:id="@+id/nav_collection" style="@style/ShellNavButton" android:text="도감"/>
+</LinearLayout>
+

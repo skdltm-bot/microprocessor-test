@@ -1,0 +1,42 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Generated files and machine-specific settings
+**/build/
+.idea/
+.kotlin/
+*.apk
+*.aab
+*.log
+
+# Local credentials and signing keys
+.env
+.env.*
+*.jks
+*.keystore
+*.keystore.*
+*.jks.*
+keystore.properties
+secrets.properties
+
+# Local packages and board-driver inspection artifacts
+*.zip
+*.ko
+board-driver-check/
+signing-check/
+
+# A separately extracted copy, if present; keep it out of this repository.
+/Monster_GameShell_v1/
