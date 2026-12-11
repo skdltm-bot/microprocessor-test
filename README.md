@@ -1,3 +1,37 @@
+# 몬스터 탐험 — v12 보드 구조 미션 개선판
+
+**v12 코드는 [versions/v12_BoardRescue](versions/v12_BoardRescue)에 있습니다.** 저장소 최상위의 기존 소스와 v11 ZIP은 비교·공동 작업을 위해 그대로 보존했습니다.
+
+## Android Studio에서 열기
+
+- 이 저장소 전체를 받았다면 **File → Open → `versions/v12_BoardRescue`**를 선택하세요.
+- 아래 소스 ZIP을 받았다면 압축을 풀고 **`Monster_GameShell_v12_BoardRescue`** 폴더를 여세요.
+- `settings.gradle.kts`와 `app`이 함께 있는 폴더가 프로젝트 루트입니다. APK는 보드 설치용입니다.
+
+| 파일 | 용도 |
+|---|---|
+| [v12 전체 소스 ZIP](Monster_GameShell_v12_BoardRescue_TeamReady.zip) | 팀원 공유 및 Android Studio에서 열기 |
+| [v12 설치용 APK](Monster_GameShell_v12_BoardRescue.apk) | 보드에 업데이트 설치 |
+| [v12 사용법](versions/v12_BoardRescue/README.md) | 개발 환경, 조작, 장치 점검 순서 |
+| [변경 파일·인수인계](versions/v12_BoardRescue/V12_HANDOFF.md) | 팀 작업 분담과 검증 범위 |
+| [장치 통신 규격](versions/v12_BoardRescue/HARDWARE_PROTOCOLS.md) | Text LCD/Piezo BSP 규격과 한계 |
+
+## v12에서 개선한 내용
+
+- 불 지역 세 미션을 대상 선택·조준·세기/길이·CE 실행 방식으로 통일.
+- 암석 제거에 조준·화력·과열·냉각 적용, 대피로에 방향과 길이 조건 적용.
+- 모터/LED 피드백 개선, FND 전용 출력 유지, **실제 Text LCD 및 Piezo 출력 코드 추가**.
+- 홈/구조 지도에서 장치 점검 화면 진입. 개별 출력 테스트, 입력 수신 확인, ADC 채널 선택과 양 끝 보정 저장.
+- 기존 포획·도감·보유 몬스터 출동 및 물/숲 여섯 미션 유지.
+- 게임 조작 화면에 가상 방향키·발사 버튼·세기 슬라이더를 추가하지 않음. 별도 장치 점검 화면에서만 출력 테스트 버튼 제공.
+
+**검증:** JUnit 13개, 9개 미션 성공·실패 경로와 360개 무작위 입력 시나리오, APK 빌드, lint(오류 0), V1/V2 및 API19 서명 검사 통과. **이번 작업 중 연결된 보드가 없어 실제 점등·회전·소리·실기 플레이는 미확인**입니다. 보드에서 홈 → 장치 점검부터 확인하세요.
+
+개인 `local.properties`와 서명 키는 포함하지 않았습니다. 기존 앱 업데이트에는 같은 팀 공용 키가 필요합니다. v12 APK의 applicationId는 `com.example.monster_game`, minSdk 19, versionCode 12입니다.
+
+<details>
+<summary>기존 v11 안내 — 이전 버전 기록</summary>
+
 # 몬스터 탐험 v11 — Diverse Rescue Missions
 
 HBE-SM9-Smart / Android Java / API 19 이상. v10 통합본에서 구조 미션의 게임 규칙과 화면을 9종으로 개편한 버전입니다. 기존 AR 포획, 지도 원본, 도감, JNI, 물리 버튼, ADC, LED, 모터, FND 드라이버 제어 파일은 변경하지 않았습니다.
@@ -93,3 +127,5 @@ rescue.debug.keystore=C:/YOUR_PRIVATE_FOLDER/debug.keystore
 | `tools/` | Android SDK 없이 실행하는 로직 검증 |
 
 저장소 업로드 준비 시 기존 검증기를 재실행하여 9종 미션, 경계 조건 및 360개 무작위 입력 시퀀스의 통과를 확인했습니다. 실제 보드 플레이는 별도 점검이 필요합니다.
+
+</details>

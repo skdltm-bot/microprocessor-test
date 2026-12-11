@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#FAF5E9">
+    <include layout="@layout/shell_header"/>
+    <FrameLayout android:id="@+id/rescue_map_container"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_margin="12dp"/>
+    <TextView style="@style/ShellBody" android:gravity="center"
+        android:padding="8dp" android:text="화산을 누르면 불 지역의 세 가지 구조 미션을 선택할 수 있어요."/>
+    <include layout="@layout/navigation_modes"/>
+</LinearLayout>
+

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:padding="16dp" android:background="#FAF5E9"
+    android:gravity="center_vertical">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/shell_title" style="@style/ShellTitle" android:text="몬스터 탐험"/>
+        <TextView android:id="@+id/shell_subtitle" style="@style/ShellBody"
+            android:layout_marginTop="4dp" android:text="탐험하고, 구조하고, 함께 성장해요."/>
+    </LinearLayout>
+    <Button android:id="@+id/shell_home" style="@style/ShellSmallButton" android:text="홈"/>
+</LinearLayout>
+

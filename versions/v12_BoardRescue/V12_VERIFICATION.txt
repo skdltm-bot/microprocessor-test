@@ -1,0 +1,30 @@
+2026-12-11 / Monster_GameShell_v12_BoardRescue
+
+Gradle JDK 17.0.6 / SDK 33 / NDK 25.1.8937393 / CMake 3.22.1
+testDebugUnitTest: PASS, 13 JUnit tests, 0 failures, 0 errors
+assembleDebug: PASS, native armeabi-v7a / arm64-v8a / x86 / x86_64
+lintDebug: PASS, 0 errors / 72 warnings including pre-existing code
+APK package: com.example.monster_game
+versionCode: 12 / versionName: 1.2-board / minSdk:19 / targetSdk:33
+APK signature verifier: PASS, V1 and V2
+APK signature verifier with min=max=19: PASS
+
+9 mission logic solvers: PASS
+fire_water: win 17.85 seconds
+fire_fire: win 21.55 seconds
+fire_forest: win 6.00 seconds
+water_water: win 13.00 seconds
+water_fire: win 2.00 seconds
+water_forest: win 1.95 seconds
+forest_water: win 18.00 seconds
+forest_fire: win 15.05 seconds
+forest_forest: win 2.80 seconds
+360 seeded randomized input sequences: PASS
+Pause/resume/serialization/stalls: PASS
+Overheat lock/cooling, aim/length/resource conditions, CE toggles: PASS
+Motor/LED/FND/LCD snapshot bounds and safe Piezo note indices: PASS
+
+NOT VERIFIED: physical device outputs, ADC values on current board, physical input
+on current board, actual Android screen rendering and gameplay.
+ADB devices returned an empty device list during this task.
+Software test solvers are not human play tests and do not prove hardware operation.

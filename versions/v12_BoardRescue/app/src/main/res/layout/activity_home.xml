@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#FAF5E9">
+    <include layout="@layout/shell_header"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+            <ImageView android:layout_width="match_parent" android:layout_height="180dp"
+                android:src="@drawable/world_map" android:scaleType="fitCenter"
+                android:contentDescription="강과 화산, 숲이 연결된 탐험 지도"/>
+            <TextView android:id="@+id/home_inventory" style="@style/ShellBody"
+                android:layout_marginTop="12dp" android:layout_marginBottom="16dp"
+                android:text="발견한 몬스터 0 / 3종 · 보유 0마리"/>
+            <Button android:id="@+id/open_capture" style="@style/ShellMenuButton"
+                android:text="01  몬스터 포획\n지도를 비춰 새로운 친구를 만나요."
+                android:background="@drawable/shell_card_water"/>
+            <Button android:id="@+id/open_mission" style="@style/ShellMenuButton"
+                android:text="02  구조 미션\n잡은 몬스터와 함께 지역을 도와요."
+                android:background="@drawable/shell_card_fire"/>
+            <Button android:id="@+id/open_collection" style="@style/ShellMenuButton"
+                android:text="03  내 몬스터 도감\n함께할 친구들과 속성을 확인해요."
+                android:background="@drawable/shell_card_forest"/>
+            <Button android:id="@+id/open_diagnostics" style="@style/ShellMenuButton"
+                android:text="장치 점검\n버튼 · 손잡이 · 모터 · LED · FND · LCD · 부저"
+                android:background="@drawable/shell_card_neutral"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
+

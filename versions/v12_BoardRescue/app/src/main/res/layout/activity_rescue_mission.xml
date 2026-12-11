@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#FAF5E9">
+    <include android:id="@+id/rescue_header" layout="@layout/shell_header"/>
+    <LinearLayout android:id="@+id/rescue_setup" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical" android:padding="8dp">
+        <TextView android:id="@+id/mission_description" style="@style/ShellBody" android:textSize="14sp" android:lineSpacingExtra="1dp" android:text="미션 설명"/>
+        <TextView android:id="@+id/monster_requirement" style="@style/ShellBody" android:textSize="14sp" android:lineSpacingExtra="0dp" android:text="출동 몬스터"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <Button android:id="@+id/choose_monster" style="@style/ShellSmallButton"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="4dp" android:textSize="14sp" android:text="출동 몬스터 선택"/>
+            <Button android:id="@+id/go_capture" style="@style/ShellSmallButton"
+                android:layout_width="0dp" android:layout_weight="1" android:textSize="14sp" android:text="포획하러 가기"/>
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:id="@+id/resource_text" style="@style/ShellBody" android:padding="4dp" android:textStyle="bold" android:textSize="14sp" android:lineSpacingExtra="0dp"
+        android:gravity="center" android:text="남은 시간 · 남은 자원"/>
+    <FrameLayout android:id="@+id/rescue_scene" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:background="#E7EBE1"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="5dp">
+        <TextView android:id="@+id/target_text" style="@style/ShellBody" android:textSize="14sp" android:textStyle="bold" android:lineSpacingExtra="0dp" android:gravity="center" android:text="목표"/>
+        <TextView android:id="@+id/power_value" style="@style/ShellBody" android:textSize="13sp" android:lineSpacingExtra="0dp" android:gravity="center" android:text="계기판"/>
+        <TextView android:id="@+id/result_text" style="@style/ShellBody" android:textSize="13sp" android:minLines="2" android:maxLines="2" android:ellipsize="end" android:lineSpacingExtra="0dp" android:gravity="center" android:text="준비"/>
+        <TextView android:id="@+id/input_hint" style="@style/ShellBody"
+            android:gravity="center" android:textSize="11sp" android:lineSpacingExtra="0dp"
+            android:text="보드 버튼 연결 확인 중"/>
+        <Button android:id="@+id/start_mission" style="@style/ShellSmallButton"
+            android:layout_width="match_parent" android:text="미션 시작"/>
+        <Button android:id="@+id/reset_mission" style="@style/ShellSmallButton"
+            android:layout_width="match_parent" android:text="다시 도전" android:visibility="gone"/>
+    </LinearLayout>
+    <include layout="@layout/navigation_modes"/>
+</LinearLayout>

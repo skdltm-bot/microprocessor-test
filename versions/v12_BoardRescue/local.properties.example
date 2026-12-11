@@ -1,0 +1,5 @@
+# Copy to local.properties and adjust for your PC. Use forward slashes on Windows.
+sdk.dir=C:/Users/YOUR_NAME/AppData/Local/Android/Sdk
+# Optional: required to update an existing app signed with the shared team key.
+# Obtain the key privately from the team; never commit it.
+# rescue.debug.keystore=C:/YOUR_PRIVATE_FOLDER/debug.keystore
