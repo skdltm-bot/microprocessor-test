@@ -1,8 +1,15 @@
-# 몬스터 탐험 v11 — 팀 공유 프로젝트
+# 몬스터 탐험 — 팀 공유 프로젝트
 
 HBE-SM9-Smart 보드용 Android 게임 프로젝트입니다. AR 포획·도감과 불/물/숲 지역의 구조 미션 9종이 포함되어 있습니다.
 
-## 바로 다운로드
+## v12 포획 및 보드 출력
+
+- [v12 프로젝트 ZIP](Monster_GameShell_v12_TeamReady.zip)을 풀고, `Monster_GameShell_v12` 폴더를 Android Studio에서 엽니다.
+- 화면 아래 공을 위로 스와이프해 조준 범위에 명중시키면 도감에 등록되고 스텝모터가 회전합니다. Text LCD 연동과 보드 모듈 설치 문서는 ZIP 안 `board/README.md`에 있습니다.
+- Android APK 빌드, 단위 테스트 9개, ARM 모듈 교차 빌드를 확인했습니다. 실물 LCD·스텝모터는 보드에서 확인해야 합니다.
+- [발표 구성과 시연 체크리스트](발표_정리.md)
+
+## v11 배포 기록
 
 **[프로젝트 ZIP 다운로드](https://github.com/skdltm-bot/microprocessor-test/raw/refs/heads/main/Monster_GameShell_v11_TeamReady.zip)**
 
