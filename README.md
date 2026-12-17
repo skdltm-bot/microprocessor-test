@@ -1,3 +1,14 @@
+# HYEON 최신 프로젝트 · v108 속성별 진화
+
+**[v108 설치용 APK 다운로드](https://github.com/skdltm-bot/microprocessor-test/raw/refs/heads/HYEON/Pokemon_Game_v108_Evolution_SharedKey.apk)** · **[Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v108_Evolution.zip)** · [빌드·서명 검증](V108_APK_VERIFICATION.md)
+
+- 물: 수뎅이 → 쌍검자비, 불: 파이리 → 리자드, 풀: 이상해씨 → 이상해풀. 속성마다 두 형태가 있습니다.
+- 포획한 개체가 첫 구조 미션을 성공하면 진화합니다. 개체 번호와 경험치가 이어지고, 지도 핀에서 같은 개체를 다시 출동시킬 수 있습니다.
+- 도감 화면과 버튼을 제거했습니다. 보유 개체 선택은 지도에서 지역을 누르면 열리는 목록으로 합니다. 기존 보유 데이터는 보존합니다.
+- v108은 기존 v106 APK와 같은 서명으로 빌드했습니다. 실제 보드 장치 동작은 설치 후 확인해야 합니다.
+
+---
+
 # HYEON 최신 프로젝트 · v107 불꽃 신호와 레벨업
 
 - **[v107 Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v107_FlameSignals.zip)** · 변경 소스는 `expedition-signals-v107/`에서 볼 수 있습니다.
