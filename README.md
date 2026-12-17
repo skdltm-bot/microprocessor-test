@@ -1,10 +1,12 @@
 # HYEON 최신 프로젝트 · v106 지도 탐험과 개체 성장
 
+**[v106 설치용 APK 바로 다운로드](https://github.com/skdltm-bot/microprocessor-test/raw/refs/heads/HYEON/Pokemon_Game_v106_ExpeditionParty_SharedKey.apk)** · [서명·빌드 검증 기록](V106_APK_VERIFICATION.md)
+
 - **[v106 Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v106_ExpeditionParty.zip)** · 변경 파일은 `expedition-party-v106/`에 있습니다.
 - 지도 이름이나 핀 → 같은 속성의 보유 개체 선택 → 개체 설명 → 미션 조작·성공 조건 → 시작. 미션 화면의 **홈**은 지도로 돌아갑니다.
 - 미션을 성공하면 출동한 개체에만 경험치 40이 쌓이며, 100마다 레벨이 올라갑니다. 기존 도감 데이터로 개체 목록을 구성합니다.
 - 실패 시 스피커로 빠른 알림 네 번, 재생 오류 시 SM9 부저 네 번을 사용합니다. 성공음은 네 음, 레벨업 시 별도 상승 효과음을 재생합니다.
-- APK를 만들려면 ZIP을 풀어 Android Studio에서 열고, 이전 APK와 같은 팀 서명을 `local.properties`에 지정한 뒤 `gradlew assembleDebug`를 실행하세요.
+- v106 APK는 기존 v105와 같은 팀 서명으로 빌드했습니다. 소스를 직접 수정하려면 ZIP을 Android Studio에서 열 수 있습니다. 보드 실물 동작은 별도 확인이 필요합니다.
 
 ---
 
