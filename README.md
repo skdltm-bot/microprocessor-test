@@ -1,9 +1,21 @@
+# HYEON 최신 프로젝트 · v109 야생 포켓몬과 포켓볼
+
+**[v109 설치용 APK 다운로드](https://github.com/skdltm-bot/microprocessor-test/raw/refs/heads/HYEON/Pokemon_Game_v109_WildVariety_SharedKey.apk)** · **[Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v109_WildVariety.zip)** · [빌드·서명 검증](V109_APK_VERIFICATION.md)
+
+- 물: 수뎅이·꼬부기, 불: 파이리·아차모, 풀: 이상해씨·치코리타. 속성마다 기본형 두 종류를 야생에서 포획할 수 있고, 여섯 종류가 각각 진화합니다.
+- 성공한 구조 미션마다 출동 개체가 경험치 40을 얻습니다. 100 경험치로 Lv.2에 도달하면 진화하므로 처음 세 번 성공해야 합니다.
+- 물 지역의 새 만남에서 드물게 전설의 스이쿤이 등장합니다. 카메라 포획 공은 빨강·흰색 포켓볼 모양으로 변경했습니다.
+- 포획 실패 시 빠른 물리 부저 경로를 먼저 시도하고, 보드가 이를 지원하지 않으면 기존 부저로 재생합니다. 실물 속도는 보드에서 확인해야 합니다.
+- v108과 같은 서명으로 빌드했으며 기존 보유 데이터는 유지됩니다.
+
+---
+
 # HYEON 최신 프로젝트 · v108 속성별 진화
 
 **[v108 설치용 APK 다운로드](https://github.com/skdltm-bot/microprocessor-test/raw/refs/heads/HYEON/Pokemon_Game_v108_Evolution_SharedKey.apk)** · **[Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v108_Evolution.zip)** · [빌드·서명 검증](V108_APK_VERIFICATION.md)
 
 - 물: 수뎅이 → 쌍검자비, 불: 파이리 → 리자드, 풀: 이상해씨 → 이상해풀. 속성마다 두 형태가 있습니다.
-- 포획한 개체가 첫 구조 미션을 성공하면 진화합니다. 개체 번호와 경험치가 이어지고, 지도 핀에서 같은 개체를 다시 출동시킬 수 있습니다.
+- v108에서는 첫 구조 미션 성공 시 바로 진화했습니다. v109에서는 Lv.2에 도달하면 진화합니다. 개체 번호와 경험치는 이어집니다.
 - 도감 화면과 버튼을 제거했습니다. 보유 개체 선택은 지도에서 지역을 누르면 열리는 목록으로 합니다. 기존 보유 데이터는 보존합니다.
 - v108은 기존 v106 APK와 같은 서명으로 빌드했습니다. 실제 보드 장치 동작은 설치 후 확인해야 합니다.
 
