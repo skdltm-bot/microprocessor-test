@@ -1,4 +1,15 @@
-# HYEON 최신 프로젝트 · v109 야생 포켓몬과 포켓볼
+# HYEON 최신 프로젝트 · v110 포획 실패 피에조 수정
+
+**[v110 설치용 APK 다운로드](https://github.com/skdltm-bot/microprocessor-test/raw/refs/heads/HYEON/Pokemon_Game_v110_PiezoFix_SharedKey.apk)** · **[Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v110_PiezoFix.zip)** · [빌드·서명 검증](V110_APK_VERIFICATION.md)
+
+- v109에서 포획 실패 시 `/dev/fpga_piezo`가 쓰기 성공을 돌려줘도 실제 소리가 나지 않아 기존 부저 재생을 건너뛰는 문제가 있었습니다.
+- 포획 실패음을 기존에 실제 소리가 확인된 `/dev/sm9s5422_piezo`로 고정했습니다. 장치 점검의 **포획 실패: 실제 피에조 소리** 버튼으로 같은 출력을 확인할 수 있습니다.
+- 기본 부저의 한 음은 보드 드라이버에서 약 0.5초로 고정됩니다. 요청한 매우 빠른 리듬은 아직 실물에서 구현·검증되지 않았습니다.
+- v109와 같은 서명이어서 기존 설치 앱을 업데이트할 수 있습니다. 보드에서 실패 시 피에조가 울리는지 확인이 필요합니다.
+
+---
+
+# HYEON 최신 프로젝트 · v109 야생 포켓몬과 포켓볼 (이전 버전 기록)
 
 **[v109 설치용 APK 다운로드](https://github.com/skdltm-bot/microprocessor-test/raw/refs/heads/HYEON/Pokemon_Game_v109_WildVariety_SharedKey.apk)** · **[Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v109_WildVariety.zip)** · [빌드·서명 검증](V109_APK_VERIFICATION.md)
 
