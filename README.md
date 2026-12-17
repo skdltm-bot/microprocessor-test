@@ -1,3 +1,13 @@
+# v13 모터 수정판 103
+
+- [Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v13_MotorVerified.zip): 압축을 풀고 내부 `Monster_GameShell_v13_MotorVerified` 폴더를 엽니다.
+- [수정 내용·보드 검증 순서](motor-fix-v13/MOTOR_FIX_103.md), [검사 결과](motor-fix-v13/MOTOR_VERIFICATION_103.txt)
+- HYEON v13 기준. 실습에서 회전을 확인한 `/step` 4바이트 코일 제어와 20ms 간격을 포획·구조 모터 공통 경로에 적용했습니다. 장치 점검에 정/역 48스텝 버튼을 추가했습니다.
+- 테스트 16개 / APK 빌드 / lint 오류 0 / API19 서명 검증 통과. 게임 통합 후 실제 회전은 추가 확인이 필요합니다.
+- `motor-fix-v13/`는 변경 파일 검토용입니다. 빌드할 전체 소스는 위 ZIP에 있습니다. 설치된 게임과 같은 팀 서명 키로 빌드하세요.
+
+---
+
 # 몬스터 탐험 — 팀 공유 프로젝트
 
 HBE-SM9-Smart 보드용 Android 게임 프로젝트입니다. AR 포획·도감과 불/물/숲 지역의 구조 미션 9종이 포함되어 있습니다.

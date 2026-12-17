@@ -1,0 +1,9 @@
+검증: 2026-12-17
+기준 소스: HYEON 794b75b54aa4b0005b48bbc3d09323fa347ed2cf / v13 Field UI
+앱: com.example.monster_game / 103 / 1.3.1-motor20ms
+JUnit: 16 tests, 0 failures, 0 errors
+APK: assembleDebug 성공, armeabi-v7a / arm64-v8a / x86 / x86_64
+lint: 오류 0 (기존 경고 72). API19에서 사용할 수 없는 android:backgroundTint 제거, AppCompat backgroundTint 유지.
+모터: 실습 앱의 /step 4바이트 코일 출력 + 20ms 간격에서 사용자가 실물 회전 확인.
+게임: 포획/구조 공통 네이티브 경로에 적용. 게임 통합 후 실물 회전은 아직 미확인.
+장치 점검: 정/역방향 48스텝 버튼 추가, 기존 ±30도 조준 테스트 유지.
