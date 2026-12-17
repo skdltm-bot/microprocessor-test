@@ -1,3 +1,12 @@
+# HYEON 최신 게임 · v13 포획 피드백 수정판 104
+
+- **[Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v13_CaptureFeedback.zip)**
+- ZIP을 영문 경로에 풀고 `Monster_GameShell_v13_CaptureFeedback` 폴더를 엽니다. 설정 및 확인 순서는 ZIP 안의 README를 참고하세요.
+- `capture-feedback-v13/`에는 v103에서 변경한 파일을 모았습니다.
+- 포획 실패 시 FPGA 부저 짧은 음 3회와 짧은 모터 왕복, 성공 시 모터 정방향 48스텝, 등장·포획 결과의 Text LCD 문구를 적용했습니다.
+
+---
+
 # 최신 게임: v13 모터 수정판 103
 
 보드에서 모터 회전을 확인한 수정판입니다. HYEON v13 UI에 실습에서 확인한 `/dev/sm9s5422_step` 4바이트 코일 신호와 20ms 간격을 적용했습니다. 사용자 확인으로 게임에서도 모터가 회전했습니다. 모든 미션과 다른 출력 장치의 검증이 완료됐다는 뜻은 아닙니다.
