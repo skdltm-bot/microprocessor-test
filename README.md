@@ -1,3 +1,7 @@
+**[v104 설치용 APK 바로 다운로드](https://github.com/skdltm-bot/microprocessor-test/raw/refs/heads/HYEON/Pokemon_Game_v104_CaptureFeedback_SharedKey.apk)**
+
+기존 보드에 설치했던 v103 APK와 같은 서명으로 빌드했습니다. [서명·빌드 검증 기록](V104_APK_VERIFICATION.md)을 참고하세요. APK 설치에는 키 파일이 필요하지 않습니다.
+
 # HYEON 최신 게임 · v13 포획 피드백 수정판 104
 
 - **[Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v13_CaptureFeedback.zip)**
