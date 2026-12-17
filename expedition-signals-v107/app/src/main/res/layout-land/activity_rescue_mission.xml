@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical" android:background="#0B1727">
+    <include layout="@layout/field_header"/>
+    <include layout="@layout/field_brief"/>
+    <include layout="@layout/mission_level_up"/>
+    <LinearLayout android:id="@+id/rescue_game" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal"
+        android:paddingLeft="8dp" android:paddingRight="8dp" android:paddingBottom="8dp" android:visibility="gone">
+        <FrameLayout android:id="@+id/rescue_scene" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="match_parent" android:layout_marginEnd="8dp" android:background="@drawable/field_panel"/>
+        <ScrollView android:layout_width="258dp" android:layout_height="match_parent">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <include layout="@layout/field_hud"/>
+                <include layout="@layout/field_controls"/>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+    <include layout="@layout/mission_result_next"/>
+</LinearLayout>

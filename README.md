@@ -1,3 +1,13 @@
+# HYEON 최신 프로젝트 · v107 불꽃 신호와 레벨업
+
+- **[v107 Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v107_FlameSignals.zip)** · 변경 소스는 `expedition-signals-v107/`에서 볼 수 있습니다.
+- 파이리의 **불꽃 신호 맞추기**는 보드 방향 버튼으로 신호를 세 번 맞히면 성공합니다. 손잡이가 필요 없습니다.
+- 성공·실패 결과의 **다음**은 출동 개체 상세를 다시 엽니다. 레벨업하면 개체 그림과 이전·현재 레벨을 표시합니다.
+- 포획·미션·레벨업 효과음은 SM9 물리 부저로 재생합니다. 미션 실패는 세 음, 성공은 네 음을 추가 대기 없이 연결합니다.
+- APK는 ZIP을 풀어 기존과 같은 팀 서명을 `local.properties`에 지정하고 `gradlew assembleDebug`로 빌드합니다.
+
+---
+
 # HYEON 최신 프로젝트 · v106 지도 탐험과 개체 성장
 
 **[v106 설치용 APK 바로 다운로드](https://github.com/skdltm-bot/microprocessor-test/raw/refs/heads/HYEON/Pokemon_Game_v106_ExpeditionParty_SharedKey.apk)** · [서명·빌드 검증 기록](V106_APK_VERIFICATION.md)

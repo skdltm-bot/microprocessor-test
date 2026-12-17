@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mission_level_up" android:layout_width="match_parent"
+    android:layout_height="0dp" android:layout_weight="1"
+    android:fillViewport="true" android:visibility="gone">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center" android:padding="12dp">
+        <TextView style="@style/FieldText" android:text="@string/mission_level_up_title"
+            android:textColor="#91F7D2" android:textSize="24sp"
+            android:textStyle="bold" android:gravity="center"/>
+        <ImageView android:id="@+id/level_up_portrait" android:layout_width="168dp"
+            android:layout_height="168dp" android:layout_marginTop="4dp"
+            android:scaleType="fitCenter" android:importantForAccessibility="no"/>
+        <TextView android:id="@+id/level_up_name" style="@style/FieldText"
+            android:textColor="#F3FFF9" android:textSize="20sp" android:gravity="center"/>
+        <TextView android:id="@+id/level_up_transition" style="@style/FieldText"
+            android:textColor="#FFD49A" android:textSize="34sp" android:textStyle="bold"
+            android:gravity="center" android:layout_marginTop="6dp"/>
+        <TextView android:id="@+id/level_up_xp" style="@style/FieldText" android:textSize="14sp"
+            android:gravity="center" android:layout_marginTop="6dp"/>
+    </LinearLayout>
+</ScrollView>
