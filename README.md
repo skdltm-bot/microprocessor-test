@@ -1,5 +1,10 @@
 # 최신 게임: v13 모터 수정판 103
 
+**[설치용 APK 바로 다운로드](https://github.com/skdltm-bot/microprocessor-test/raw/refs/heads/main/Pokemon_Game_v13_Motor_103.apk)**
+
+보드에서 설치해 실행하는 서명된 개발용 APK입니다. 설치에는 별도 서명키 파일이 필요하지 않습니다. 기존 앱과 서명이 다르다는 오류가 나오면 도감 보존을 위해 앱을 삭제하지 말고 팀에 확인하세요.
+
+
 보드에서 모터 회전을 확인한 수정판입니다. HYEON v13 UI에 실습에서 확인한 `/dev/sm9s5422_step` 4바이트 코일 신호와 20ms 간격을 적용했습니다. 사용자 확인으로 게임에서도 모터가 회전했습니다. 모든 미션과 다른 출력 장치의 검증이 완료됐다는 뜻은 아닙니다.
 
 - **[최신 Android Studio 전체 프로젝트 다운로드](Monster_GameShell_v13_MotorVerified.zip)**
