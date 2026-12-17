@@ -1,3 +1,19 @@
+# 최신 게임: v13 모터 수정판 103
+
+보드에서 모터 회전을 확인한 수정판입니다. HYEON v13 UI에 실습에서 확인한 `/dev/sm9s5422_step` 4바이트 코일 신호와 20ms 간격을 적용했습니다. 사용자 확인으로 게임에서도 모터가 회전했습니다. 모든 미션과 다른 출력 장치의 검증이 완료됐다는 뜻은 아닙니다.
+
+- **[최신 Android Studio 전체 프로젝트 다운로드](Monster_GameShell_v13_MotorVerified.zip)**
+- 압축 해제 후 **`Monster_GameShell_v13_MotorVerified` 폴더**(`settings.gradle.kts` 포함)를 엽니다. Windows에서는 영문 경로를 사용하세요.
+- [모터 변경 내용·검증 순서](motor-fix-v13/MOTOR_FIX_103.md) · [빌드/테스트 결과](motor-fix-v13/MOTOR_VERIFICATION_103.txt)
+- 포획 성공 시 짧은 왕복 회전, 구조 미션 LT/RT 조준 연동, 장치 점검 정/역방향 48스텝 버튼을 포함합니다.
+- 버전 103 / 1.3.1-motor20ms. 테스트 16개, APK 4개 ABI 빌드, lint 오류 0, API19 서명 검증을 통과했습니다.
+- 저장소 루트의 `app/`은 이전 v11 비교용입니다. 최신 게임은 위 전체 프로젝트 ZIP으로 여세요. `motor-fix-v13/`는 변경 파일 검토용입니다.
+- 기존 도감을 보존하려면 같은 팀 서명 키로 업데이트하세요. 키와 PC별 local.properties는 ZIP에 포함하지 않습니다.
+
+기존 v11/v12 소스와 자료는 아래에 보존했습니다.
+
+---
+
 # 몬스터 탐험 — v12 보드 구조 미션 개선판
 
 **모터·Text LCD가 동작하지 않을 때:** [진단 ZIP 다운로드](SM9_ReadOnly_Diagnostics.zip) → 압축 풀기 → 보드가 연결된 컴퓨터에서 `START-DIAGNOSTICS.cmd` 더블클릭 → 생성된 TXT를 채팅에 전달. [자세한 사용법](tools/board-diagnostics/README.md)
