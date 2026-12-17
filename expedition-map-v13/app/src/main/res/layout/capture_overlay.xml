@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <androidx.appcompat.widget.AppCompatButton android:id="@+id/capture_map"
+        style="@style/FieldButton" android:layout_width="60dp" android:layout_gravity="top|start"
+        android:layout_marginStart="10dp" android:layout_marginTop="10dp"
+        android:text="@string/expedition_back_to_map" android:visibility="gone" />
+
+    <FrameLayout android:id="@+id/capture_actions" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_gravity="bottom">
+        <include layout="@layout/field_navigation" />
+
+        <FrameLayout android:id="@+id/capture_next_bar" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:paddingTop="6dp" android:paddingBottom="6dp"
+            android:background="#EF101D30" android:visibility="gone">
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/capture_next"
+                style="@style/FieldButton" android:layout_width="160dp" android:layout_gravity="center"
+                android:textColor="#142B32" android:textStyle="bold" android:text="@string/expedition_next" />
+        </FrameLayout>
+    </FrameLayout>
+</FrameLayout>

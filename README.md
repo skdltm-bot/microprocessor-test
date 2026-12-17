@@ -1,3 +1,12 @@
+# HYEON 최신 프로젝트 · v13 지도 탐험판 105
+
+- **[Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v13_ExpeditionMap.zip)**
+- 지도를 눌러 탐험하고, 포획 성공 후 **다음**으로 돌아오면 보유 몬스터의 지역이 컬러로 열립니다. 색이 돌아온 지역이나 몬스터 핀을 누르면 해당 몬스터로 구조 미션에 입장합니다.
+- `expedition-map-v13/`에는 v104 기준 변경 파일을 모았습니다. 기존 도감과 전체 구조 미션은 홈 **메뉴**에서 열 수 있습니다.
+- 보드에 설치할 v105 APK는 현재 설치된 앱과 같은 키로 빌드합니다. 아래에 있는 서명 APK는 v104입니다.
+
+---
+
 **[v104 설치용 APK 바로 다운로드](https://github.com/skdltm-bot/microprocessor-test/raw/refs/heads/HYEON/Pokemon_Game_v104_CaptureFeedback_SharedKey.apk)**
 
 기존 보드에 설치했던 v103 APK와 같은 서명으로 빌드했습니다. [서명·빌드 검증 기록](V104_APK_VERIFICATION.md)을 참고하세요. APK 설치에는 키 파일이 필요하지 않습니다.
