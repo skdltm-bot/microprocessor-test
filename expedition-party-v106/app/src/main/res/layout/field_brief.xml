@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rescue_setup" android:layout_width="match_parent"
+    android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+        <TextView android:id="@+id/mission_description" style="@style/FieldText" android:textSize="18sp"/>
+        <TextView style="@style/FieldText" android:text="조작 방법" android:textStyle="bold"
+            android:layout_marginTop="22dp" android:textColor="#91F7D2" android:textSize="17sp"/>
+        <TextView android:id="@+id/brief_controls" style="@style/FieldText"
+            android:textSize="16sp" android:layout_marginTop="6dp"/>
+        <TextView style="@style/FieldText" android:text="성공 조건" android:textStyle="bold"
+            android:layout_marginTop="22dp" android:textColor="#91F7D2" android:textSize="17sp"/>
+        <TextView android:id="@+id/brief_success" style="@style/FieldText"
+            android:textSize="16sp" android:layout_marginTop="6dp"/>
+        <TextView android:id="@+id/brief_status" style="@style/FieldText" android:layout_marginTop="16dp"
+            android:textColor="#FFD49A" android:visibility="gone"/>
+        <androidx.appcompat.widget.AppCompatButton android:id="@+id/start_mission"
+            style="@style/FieldButton" android:layout_marginTop="14dp" android:text="미션 시작"/>
+    </LinearLayout>
+</ScrollView>

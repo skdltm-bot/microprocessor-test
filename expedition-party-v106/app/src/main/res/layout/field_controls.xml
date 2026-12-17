@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:orientation="vertical" android:padding="10dp"
+    android:background="@drawable/field_panel">
+    <TextView android:id="@+id/target_text" style="@style/FieldText" android:textColor="#F3FFF9"
+        android:textSize="15sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/power_value" style="@style/FieldText" android:layout_marginTop="2dp"
+        android:textColor="#9FEBEF"/>
+    <TextView android:id="@+id/result_text" style="@style/FieldText" android:layout_marginTop="3dp"
+        android:textColor="#FFD49A"/>
+    <TextView android:id="@+id/mission_reward" style="@style/FieldText" android:layout_marginTop="7dp"
+        android:textColor="#91F7D2" android:textStyle="bold" android:visibility="gone"/>
+</LinearLayout>

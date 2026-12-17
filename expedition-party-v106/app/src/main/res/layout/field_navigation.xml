@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/mode_navigation" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center" android:paddingLeft="10dp" android:paddingRight="10dp"
+    android:paddingTop="4dp" android:paddingBottom="4dp" android:background="#EF101D30">
+    <androidx.appcompat.widget.AppCompatButton android:id="@+id/nav_capture" style="@style/FieldButton" android:text="포획" android:layout_width="0dp" android:layout_weight="1" android:layout_margin="3dp"/>
+    <androidx.appcompat.widget.AppCompatButton android:id="@+id/nav_collection" style="@style/FieldButton" android:text="도감" android:layout_width="0dp" android:layout_weight="1" android:layout_margin="3dp"/>
+</LinearLayout>
