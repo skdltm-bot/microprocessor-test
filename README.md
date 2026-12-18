@@ -1,3 +1,19 @@
+# v107 · 지역별 구조 미션 9종 선택판
+
+- **[보드 설치용 APK 다운로드](https://github.com/skdltm-bot/microprocessor-test/raw/refs/heads/v107-all-missions/Monster_GameShell_v107_AllMissions.apk)**
+- **[Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v107_AllMissions_Source.zip)** · [변경 소스 보기](expedition-signals-v107)
+- 버전 `1.3.5-all-missions` (`versionCode 107`). 기존 팀 배포본(v106)과 같은 서명입니다.
+
+지도에서 열려 있는 지역을 누르면 구조 미션 세 개를 선택할 수 있습니다. **지역 선택 → 미션 선택 → 해당 속성의 보유 몬스터 선택 → 미션 시작** 순서입니다. 해당 속성 몬스터가 없으면 먼저 포획해야 합니다. 기존 v107의 미션 규칙은 그대로 사용합니다.
+
+이 브랜치는 v107을 기준으로 합니다. [HYEON의 최신 버전](https://github.com/skdltm-bot/microprocessor-test/tree/HYEON)은 별도로 관리합니다. 이미 v108 이상을 설치한 보드에서는 Android가 이전 버전 설치를 막을 수 있습니다.
+
+**검증:** APK 빌드 및 단위 테스트 24개 통과. Android API 19 기준 APK 서명과 팀 배포 인증서 일치 확인. 9종의 실제 화면 진입과 보드 조작은 미검증입니다.
+
+- APK SHA-256: `712b692da2a48ad21fd5008ae265453c12a83a62fcbcdeebc3578c7508e49591`
+
+---
+
 # HYEON 최신 프로젝트 · v107 불꽃 신호와 레벨업
 
 - **[v107 Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v107_FlameSignals.zip)** · 변경 소스는 `expedition-signals-v107/`에서 볼 수 있습니다.

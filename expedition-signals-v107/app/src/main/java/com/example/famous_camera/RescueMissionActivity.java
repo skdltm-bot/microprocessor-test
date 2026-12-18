@@ -33,9 +33,9 @@ public final class RescueMissionActivity extends AppCompatActivity {
     private int inputEpoch;
     private long lastTick, lastHud;
 
-    static Intent intent(Context context, ExpeditionRegion region, MonsterRepository.Member member) {
+    static Intent intent(Context context, MissionDefinition mission, MonsterRepository.Member member) {
         return new Intent(context, RescueMissionActivity.class)
-                .putExtra("mission_id", region.missionId)
+                .putExtra("mission_id", mission.id)
                 .putExtra("species", member.species.id)
                 .putExtra("individual", member.number);
     }
