@@ -16,11 +16,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.List;
 
-/** Lets the player select a regional mission and an eligible owned monster. */
+/** Lets the player choose an owned monster before selecting a regional mission. */
 public final class ExpeditionPartyActivity extends AppCompatActivity {
     private ExpeditionRegion region;
     private LinearLayout content;
-    private String missionId;
     private String speciesId;
     private int memberNumber;
 
@@ -34,7 +33,6 @@ public final class ExpeditionPartyActivity extends AppCompatActivity {
         if (name == null) { finish(); return; }
         region = ExpeditionRegion.valueOf(name);
         if (saved != null) {
-            missionId = saved.getString("mission");
             speciesId = saved.getString("species");
             memberNumber = saved.getInt("member");
         }
@@ -49,21 +47,17 @@ public final class ExpeditionPartyActivity extends AppCompatActivity {
     }
 
     @Override protected void onSaveInstanceState(Bundle state) {
-        state.putString("mission", missionId);
         state.putString("species", speciesId);
         state.putInt("member", memberNumber);
         super.onSaveInstanceState(state);
     }
 
     @Override public void onBackPressed() {
-        if (speciesId != null) {
-            speciesId = null;
-        } else if (missionId != null) {
-            missionId = null;
-        } else {
+        if (speciesId == null) {
             super.onBackPressed();
             return;
         }
+        speciesId = null;
         render();
     }
 
@@ -71,49 +65,51 @@ public final class ExpeditionPartyActivity extends AppCompatActivity {
         content.removeAllViews();
         ScrollView scroll = findViewById(R.id.party_scroll);
         scroll.scrollTo(0, 0);
-        if (missionId == null) {
-            renderMissionList();
-            return;
-        }
-        MissionDefinition mission = MissionDefinition.fromId(missionId);
-        String type = MonsterCatalog.species(mission.speciesId).type;
+        String regionId = MissionDefinition.fromId(region.missionId).region;
         MonsterRepository.Member member = speciesId == null ? null : MonsterRepository.member(this, speciesId, memberNumber);
         if (member == null) {
             speciesId = null;
-            List<MonsterRepository.Member> party = MonsterRepository.party(this, type);
-            ShellNavigation.header(this, mission.title, type + " 속성 · 출동할 몬스터를 고르세요");
-            for (MonsterRepository.Member owned : party) addMember(owned);
-            if (party.isEmpty()) content.addView(label("이 미션에 출동할 " + type
-                    + " 속성 몬스터를 먼저 포획하세요.", 17, false));
+            ShellNavigation.header(this, MissionDefinition.regionName(regionId), "출동할 포켓몬을 먼저 고르세요");
+            for (String id : MissionDefinition.idsForRegion(regionId)) {
+                MissionDefinition mission = MissionDefinition.fromId(id);
+                List<MonsterRepository.Member> party = MonsterRepository.party(
+                        this, MonsterCatalog.species(mission.speciesId).type);
+                for (MonsterRepository.Member owned : party) addMember(owned);
+            }
+            if (content.getChildCount() == 0) {
+                content.addView(label("출동할 포켓몬을 먼저 포획하세요.", 17, false));
+            }
             return;
         }
-
-        ShellNavigation.header(this, member.name(), type + " 속성 · 몬스터 정보");
-        ImageView image = portrait(member);
-        LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(dp(138), dp(138));
-        imageParams.gravity = Gravity.CENTER_HORIZONTAL;
-        content.addView(image, imageParams);
-        content.addView(label(member.progress(), 19, true));
-        content.addView(label(member.species.description, 17, false));
-        View start = getLayoutInflater().inflate(R.layout.party_mission_action, content, false);
-        content.addView(start);
-        start.setOnClickListener(view -> startActivity(RescueMissionActivity.intent(this, mission, member)));
+        renderMissionList(regionId, member);
     }
 
-    private void renderMissionList() {
-        String regionId = MissionDefinition.fromId(region.missionId).region;
+    private void renderMissionList(String regionId, MonsterRepository.Member member) {
         ShellNavigation.header(this, MissionDefinition.regionName(regionId), "구조 미션을 고르세요");
+        content.addView(label(member.name() + " · " + member.progress(), 18, true));
+        content.addView(label(member.species.description, 15, false));
+        TextView change = label("포켓몬 다시 고르기", 16, true);
+        change.setBackgroundResource(R.drawable.field_button);
+        change.setPadding(dp(14), dp(10), dp(14), dp(10));
+        change.setFocusable(true);
+        change.setOnClickListener(view -> onBackPressed());
+        LinearLayout.LayoutParams changeParams = new LinearLayout.LayoutParams(-1, -2);
+        changeParams.bottomMargin = dp(10);
+        content.addView(change, changeParams);
         for (String id : MissionDefinition.idsForRegion(regionId)) {
             MissionDefinition mission = MissionDefinition.fromId(id);
             String type = MonsterCatalog.species(mission.speciesId).type;
-            TextView row = label(mission.title + "\n" + type + " 속성 출동", 19, true);
+            boolean eligible = type.equals(member.species.type);
+            TextView row = label(mission.title + "\n" + (eligible ? "출동 가능" : type + " 속성 포켓몬 필요"),
+                    19, true);
             row.setBackgroundResource(R.drawable.field_button);
             row.setPadding(dp(14), dp(10), dp(14), dp(10));
-            row.setFocusable(true);
-            row.setOnClickListener(view -> {
-                missionId = id;
-                render();
-            });
+            if (eligible) {
+                row.setFocusable(true);
+                row.setOnClickListener(view -> startActivity(RescueMissionActivity.intent(this, mission, member)));
+            } else {
+                row.setTextColor(0xFFA6BCD0);
+            }
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
             params.bottomMargin = dp(8);
             content.addView(row, params);

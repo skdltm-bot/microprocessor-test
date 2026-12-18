@@ -22,7 +22,7 @@ android {
         minSdk = 19
         targetSdk = 33
         versionCode = 107
-        versionName = "1.3.5-all-missions"
+        versionName = "1.3.5-party-first"
 
         multiDexEnabled = true
 

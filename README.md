@@ -1,16 +1,16 @@
-# v107 · 지역별 구조 미션 9종 선택판
+# v107 · 포켓몬 먼저 선택 · 구조 미션 9종
 
-- **[보드 설치용 APK 다운로드](https://github.com/skdltm-bot/microprocessor-test/raw/refs/heads/v107-all-missions/Monster_GameShell_v107_AllMissions.apk)**
+- **[보드 설치용 APK](Monster_GameShell_v107_AllMissions.apk)** · 파일 화면에서 다운로드 버튼을 누르세요.
 - **[Android Studio 전체 프로젝트 ZIP](Monster_GameShell_v107_AllMissions_Source.zip)** · [변경 소스 보기](expedition-signals-v107)
-- 버전 `1.3.5-all-missions` (`versionCode 107`). 기존 팀 배포본(v106)과 같은 서명입니다.
+- 버전 `1.3.5-party-first` (`versionCode 107`). 기존 팀 배포본과 같은 서명입니다.
 
-지도에서 열려 있는 지역을 누르면 구조 미션 세 개를 선택할 수 있습니다. **지역 선택 → 미션 선택 → 해당 속성의 보유 몬스터 선택 → 미션 시작** 순서입니다. 해당 속성 몬스터가 없으면 먼저 포획해야 합니다. 기존 v107의 미션 규칙은 그대로 사용합니다.
+지도에서 지역 선택 → 보유 포켓몬 선택 → 미션 선택 → 미션 시작 순서입니다. 선택한 포켓몬이 출동할 수 있는 미션에는 ‘출동 가능’, 다른 미션에는 필요한 속성이 표시됩니다.
 
-이 브랜치는 v107을 기준으로 합니다. [HYEON의 최신 버전](https://github.com/skdltm-bot/microprocessor-test/tree/HYEON)은 별도로 관리합니다. 이미 v108 이상을 설치한 보드에서는 Android가 이전 버전 설치를 막을 수 있습니다.
+이 브랜치는 v107을 기준으로 합니다. 이미 v108 이상을 설치한 보드에서는 Android가 이전 버전 설치를 막을 수 있습니다.
 
-**검증:** APK 빌드 및 단위 테스트 24개 통과. Android API 19 기준 APK 서명과 팀 배포 인증서 일치 확인. 9종의 실제 화면 진입과 보드 조작은 미검증입니다.
+**검증:** 단위 테스트 24개 통과. 에뮬레이터에서 포켓몬을 먼저 골라 9개 미션 각각에 진입하는 테스트 통과. 실물 보드 조작은 미검증입니다.
 
-- APK SHA-256: `712b692da2a48ad21fd5008ae265453c12a83a62fcbcdeebc3578c7508e49591`
+- APK SHA-256: `2585ffccfa411dba207a28f8c0cec382c94e75a20b5ba6bdead98bf581f9403b`
 
 ---
 
